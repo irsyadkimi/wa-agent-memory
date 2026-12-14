@@ -1,0 +1,17 @@
+# private runtime data: chat logs, memory DB, decision logs
+data/
+wa-data/
+uji/
+*.db
+*.db-shm
+*.db-wal
+*.jsonl
+# secrets
+.env
+secrets/
+*.key
+# runtime notes written by the service
+profil/perlu-ditanya.md
+# python
+__pycache__/
+*.pyc

@@ -1,0 +1,77 @@
+{
+  "_catatan": [
+    "RESPONSE RULES for Mod (mod-manusia). Reloaded automatically on change (mtime), no restart needed.",
+    "The LLM READS every message in every group. This file only governs RESPONSES: who may do what, tone, defaults.",
+    "Groups NOT listed under 'grup' -> always silent (still read; if someone seems to need the bot, a note goes to perlu-ditanya.md).",
+    "Per-person rights are keyed by stable WhatsApp ID (LID or phone number, bare, no @suffix) - NEVER by display name.",
+    "Rights: main-penuh | main-terbatas | tim | jawab-ringan | diam. All ids and names below are SYNTHETIC examples."
+  ],
+  "aktif": true,
+  "nada_umum": "formal",
+  "nada_bawaan": [
+    {"pola": "komunitas|community|relawan", "nada": "komunitas"}
+  ],
+  "kamar_bawaan": {"batas_pesan": 500, "batas_media_mb": 1024, "maks_berkas_mb": 25, "simpan_media": true},
+  "kamar_total_mb": 6000,
+  "pola_deteksi": [
+    {"pola": "sekolah|school", "peran": "pengguna-aplikasi"}
+  ],
+  "templat_grup": {
+    "pengguna-aplikasi": {
+      "nama": "(fill in)", "peran_grup": "pengguna-aplikasi", "fungsi": "users of the internal app; Mod reads & profiles, stays silent",
+      "nada": "formal", "default_hak": "diam", "profiling": true, "pimpinan": {}, "kering": false, "orang": {},
+      "_catatan": "copy to grup.<JID> after the owner confirms the JID"
+    }
+  },
+  "nimbrung_bawaan": {"mode": "diam", "tunggu_menit": 10, "tunggu_segera_menit": 2, "ambang": 0.8, "effort_dalam": "medium",
+                      "sekring_jam": 6, "sekring_hari": 25, "pemicu_menit": 45, "jam_aktif": [6, 21], "draf_maks_hari": 2},
+  "nimbrung_komunitas": {"mode": "bayangan", "sampai": "2027-01-31", "ambang": 0.85,
+                         "petunjuk": "New group in the community; unknown audience. Be very careful, lean towards silence."},
+  "grup": {
+    "120363000000000001@g.us": {
+      "nama": "Project Atlas (example)",
+      "fungsi": "client work group: slides and reports for Alice's team",
+      "nada": "formal",
+      "default_hak": "diam",
+      "tag_atau_balas_bot_eskalasi": true,
+      "ack": true,
+      "ack_jeda_menit": 10,
+      "kering": false,
+      "label_jawab": "(mod) ",
+      "label_main": "(main) ",
+      "profiling": true,
+      "pimpinan": {},
+      "orang": {
+        "100000000000000": {"nama": "Owner", "peran": "owner", "hak": "main-penuh"},
+        "100000000000001": {"nama": "Alice", "peran": "client", "hak": "main-terbatas"},
+        "100000000000002": {"nama": "Bob", "peran": "client staff", "hak": "jawab-ringan"}
+      },
+      "kamar": {"batas_pesan": 300, "batas_media_mb": 512}
+    },
+    "120363000000000002@g.us": {
+      "nama": "Data Team (example)",
+      "peran_grup": "tim-data",
+      "fungsi": "organisation data & IT team",
+      "nada": "komunitas",
+      "default_hak": "diam",
+      "profiling": true,
+      "pimpinan": {"100000000000003": {"nama": "Carol", "jabatan": "team lead"}},
+      "orang": {
+        "100000000000000": {"nama": "Owner", "peran": "owner", "hak": "main-penuh"}
+      },
+      "nimbrung": {"mode": "bayangan", "sampai": "2027-01-31", "ambang": 0.8,
+                   "petunjuk": "Working group; join in only for data questions that are left hanging."}
+    },
+    "120363999999999999@g.us": {
+      "nama": "TEST group (fake, dry-run)",
+      "fungsi": "simulation only",
+      "nada": "santai",
+      "default_hak": "diam",
+      "kering": true,
+      "orang": {
+        "100000000000000": {"nama": "Owner", "peran": "owner", "hak": "main-penuh"},
+        "100000000000001": {"nama": "Alice", "peran": "client", "hak": "main-terbatas"}
+      }
+    }
+  }
+}
